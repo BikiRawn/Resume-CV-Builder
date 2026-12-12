@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Raleway:wght@400;500;600;700;800;900&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Dark mode is opt-in via a `.theme-dark` ancestor class (applied only to
+   the editor sidebar and top bar), not the system `prefers-color-scheme` -
+   the A4 preview must always render as designed regardless of app theme. */
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #f0f2f5;
+}
+
+.a4-page {
+  font-family: 'Inter', sans-serif;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  /* Chrome/Edge strip background-color and background-image by default when
+     printing (icon badges, divider lines, sidebar fills, skill bars are all
+     built with backgroundColor). Force them to render regardless of the
+     "Background graphics" print-dialog checkbox. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  .print-page {
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+  }
+
+  /* Templates that render as a single self-sizing page (Preferred Short CV,
+     LaTex Code Resume) opt out of the fixed A4 print box, so their content
+     is not clipped on export and can flow onto extra sheets if it overflows. */
+  .print-page:has(> .cvr-autopage) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

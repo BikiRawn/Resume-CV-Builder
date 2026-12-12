@@ -1,0 +1,187 @@
+%-------------------------
+% ML/AI Engineer Resume - ATS-Friendly, Single-Column, Clean Modern Design
+% Compatible with Overleaf & pdflatex
+%-------------------------
+
+\documentclass[10pt, a4paper]{article}
+
+% ---- Packages ----
+\usepackage[a4paper, top=0.55in, bottom=0.55in, left=0.6in, right=0.6in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{parskip}
+
+% ---- Colors ----
+\definecolor{myaccent}{HTML}{1A1A2E}
+\definecolor{mymuted}{HTML}{555555}
+\definecolor{myrule}{HTML}{AAAAAA}
+
+% ---- No paragraph indent, tight spacing ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+% ---- Section Formatting ----
+\titleformat{\section}
+  {\normalfont\small\bfseries\color{myaccent}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{1pt}{\color{myrule}\titlerule}\vspace{3pt}]
+
+\titlespacing{\section}{0pt}{7pt}{4pt}
+
+% ---- Bullet List Settings ----
+\setlist[itemize]{
+  leftmargin=1.3em,
+  topsep=2pt,
+  itemsep=0.5pt,
+  parsep=0pt,
+  label=\textbullet
+}
+
+% ---- Custom Commands ----
+\newcommand{\resumeheader}[5]{%
+  \begin{center}
+    {\LARGE\bfseries\color{myaccent} #1} \\[4pt]
+    {\small
+      \href{mailto:#2}{#2} \enspace\textbar\enspace
+      #3 \enspace\textbar\enspace
+      \href{https://#4}{#4} \enspace\textbar\enspace
+      \href{https://#5}{#5}
+    }
+  \end{center}
+}
+
+\newcommand{\expentry}[4]{%
+  \noindent\textbf{#1} \hfill {\small\color{mymuted}#4} \\[-1pt]
+  {\small\color{mymuted}\textit{#2}} \hfill {\small\color{mymuted}\textit{#3}}
+}
+
+\newcommand{\projentry}[2]{%
+  \noindent\textbf{#1} \hfill {\small\color{mymuted}\textit{#2}}
+}
+
+\newcommand{\eduentry}[4]{%
+  \noindent\textbf{#1} \hfill {\small\color{mymuted}#3} \\[-1pt]
+  {\small\color{mymuted}\textit{#2}} \quad\textbar\quad {\small CGPA: \textbf{#4}}
+}
+
+
+%==============================
+%        DOCUMENT BEGIN
+%==============================
+\begin{document}
+
+%---- HEADER ----
+\resumeheader
+  {Alex Morgan}
+  {alexmorgan.ml@gmail.com}
+  {+91 98765 43210}
+  {linkedin.com/in/alexmorgan-ml}
+  {github.com/alexmorgan-ml}
+
+\vspace{2pt}
+
+%---- SUMMARY ----
+\section{Summary}
+{\small Results-driven ML/AI Engineer with hands-on experience building and deploying machine learning and deep learning models for real-world applications. Proficient in Python, TensorFlow, PyTorch, and Scikit-learn, with a strong foundation in NLP, Computer Vision, and MLOps. Seeking an entry-level or internship role to apply data-driven problem-solving at scale.}
+
+%---- EDUCATION ----
+\section{Education}
+\eduentry
+  {B.Tech in Computer Science and Engineering (AI \& ML Specialization)}
+  {XYZ Institute of Technology, Bengaluru}
+  {May 2025}
+  {8.7 / 10.0}
+
+%---- SKILLS ----
+\section{Technical Skills}
+{\small
+\begin{itemize}
+  \item \textbf{Languages:} Python, SQL, Bash
+  \item \textbf{ML / AI Frameworks:} Scikit-learn, TensorFlow, Keras, PyTorch, Hugging Face Transformers, OpenCV
+  \item \textbf{ML Concepts:} Supervised \& Unsupervised Learning, Deep Learning, NLP, Computer Vision, Transfer Learning, Feature Engineering, Hyperparameter Tuning, Model Evaluation
+  \item \textbf{Tools \& Platforms:} Pandas, NumPy, Matplotlib, Jupyter Notebook, Git, GitHub, Docker, FastAPI, Streamlit
+  \item \textbf{Cloud / MLOps:} AWS SageMaker (basics), MLflow, Weights \& Biases, Google Colab
+\end{itemize}
+}
+
+%---- EXPERIENCE ----
+\section{Experience}
+
+\expentry
+  {Machine Learning Intern}
+  {DataSense Analytics Pvt. Ltd., Remote}
+  {Jun 2024 -- Aug 2024}
+  {3 months}
+{\small
+\begin{itemize}
+  \item Built a customer churn prediction pipeline using Logistic Regression and XGBoost; applied SMOTE oversampling to handle class imbalance and improve minority-class recall.
+  \item Performed end-to-end exploratory data analysis on 50{,}000+ customer records; engineered 12 domain-specific features that measurably improved model F1 score on validation data.
+  \item Deployed a REST inference API using FastAPI, enabling real-time churn predictions integrated into the company's internal dashboard.
+  \item Automated weekly model retraining via a Python script and GitHub Actions, eliminating manual intervention and maintaining model freshness.
+\end{itemize}
+}
+
+\vspace{3pt}
+
+\expentry
+  {AI Research Intern (Part-time)}
+  {OpenMind Labs, Bengaluru}
+  {Jan 2024 -- Mar 2024}
+  {3 months}
+{\small
+\begin{itemize}
+  \item Assisted in fine-tuning a BERT-based sentiment classifier on domain-specific corpora using Hugging Face Transformers and PyTorch.
+  \item Preprocessed and annotated 8{,}000+ text samples with Python scripts, significantly accelerating the team's data preparation workflow.
+  \item Conducted reproducibility experiments on NLP benchmark papers and summarized findings in structured technical reports.
+\end{itemize}
+}
+
+%---- PROJECTS ----
+\section{Projects}
+
+\projentry{Hate Speech Detection using NLP}{Python, BERT, Hugging Face Transformers, FastAPI, Docker}
+{\small
+\begin{itemize}
+  \item Fine-tuned a pre-trained BERT model on a multi-class hate speech dataset (Twitter); implemented data augmentation to address class imbalance across 3 target categories.
+  \item Outperformed TF-IDF + SVM baseline by a significant margin on minority-class F1 score on held-out test data.
+  \item Containerized the FastAPI inference endpoint with Docker for reproducible, production-ready serving.
+\end{itemize}
+}
+
+\vspace{3pt}
+
+\projentry{Real-Time Object Detection System}{Python, YOLOv8, OpenCV, PyTorch}
+{\small
+\begin{itemize}
+  \item Trained a YOLOv8 model via transfer learning on a custom dataset of 4{,}500 annotated images spanning 10 object categories.
+  \item Optimized the inference pipeline with OpenCV for live webcam feeds; reduced per-frame latency through model quantization.
+  \item Packaged the system as a standalone Python application with configurable confidence thresholds and real-time bounding-box visualization.
+\end{itemize}
+}
+
+\vspace{3pt}
+
+\projentry{House Price Prediction --- End-to-End ML Pipeline}{Python, Scikit-learn, XGBoost, MLflow, Streamlit}
+{\small
+\begin{itemize}
+  \item Designed a complete ML pipeline covering data ingestion, preprocessing, feature engineering, model training, and experiment tracking with MLflow.
+  \item Evaluated Linear Regression, Random Forest, and XGBoost via cross-validation; selected the best model using RMSE and R\textsuperscript{2} as primary metrics.
+  \item Built an interactive Streamlit web app enabling users to input property features and receive instant price estimates.
+\end{itemize}
+}
+
+%---- CERTIFICATIONS ----
+\section{Certifications}
+{\small
+\begin{itemize}
+  \item \textbf{Machine Learning Specialization} --- DeepLearning.AI / Coursera (Andrew Ng), 2024
+  \item \textbf{Deep Learning Specialization} --- DeepLearning.AI / Coursera, 2024
+  \item \textbf{AWS Certified Cloud Practitioner} --- Amazon Web Services, 2023
+\end{itemize}
+}
+
+\end{document}

@@ -1,0 +1,53 @@
+Create a professional, one-page, ATS-friendly ML/AI Engineer resume in LaTeX using the details below.
+
+Requirements:
+
+Clean, minimal, modern single-column design
+
+No tables, graphics, icons, photos, or multiple columns
+
+Fully ATS-readable and Overleaf compatible
+
+Use strong action verbs and concise bullet points
+
+Quantify achievements wherever actual data is provided
+
+Do not invent any information, metrics, accuracy, experience, or certifications
+
+Prioritize ML/AI skills, projects, technical experience, and education
+
+Use relevant ATS keywords naturally
+
+Keep everything within one A4 page
+
+Make LinkedIn, GitHub, and Email clickable
+
+Return the complete LaTeX code only
+
+Personal Details
+
+Name: [Your Name] Email: [Your Email] Phone: [Your Phone] LinkedIn: [Your LinkedIn] GitHub: [Your GitHub]
+
+Education
+
+Degree: [Your Degree] College: [Your College] Graduation Year: [Year] CGPA: [CGPA]
+
+Skills
+
+Programming: Python, SQL ML/AI: Scikit-learn, TensorFlow, PyTorch, Machine Learning, Deep Learning, NLP, Computer Vision Tools: Jupyter, Git, GitHub, Docker Other: [Skills]
+
+Projects
+
+[Project Name] Tech Stack: [Technologies] Description: [What it does] Result: [Accuracy/Metric/Outcome]
+
+[Project Name] Tech Stack: [Technologies] Description: [What it does] Result: [Accuracy/Metric/Outcome]
+
+Experience
+
+Company: [Company] Role: [Role] Duration: [Duration] Work: [What you did]
+
+Certifications
+
+[Certification 1] [Certification 2] [Certification 3]
+
+Make the resume look like a real professional ML/AI Engineer resume suitable for internships and entry-level jobs, not like a college assignment.
